@@ -79,12 +79,38 @@ class CrudTest extends TestCase
 
     public function test_email_anggota_tidak_boleh_ganda(): void
     {
-        Anggota::create(['nama' => 'Andi', 'email' => 'andi@mail.test']);
+        Anggota::create([
+            'nama' => 'Andi',
+            'email' => 'andi@mail.test',
+            'telepon' => '081200000001',
+            'alamat' => 'Jl. Merdeka 1',
+        ]);
 
         $this->actingAs($this->petugas)->post('/anggota', [
             'nama' => 'Andi Lain',
             'email' => 'andi@mail.test',
+            'telepon' => '081200000002',
+            'alamat' => 'Jl. Melati 2',
         ])->assertSessionHasErrors('email');
+    }
+
+    public function test_semua_kolom_anggota_wajib_diisi(): void
+    {
+        $this->actingAs($this->petugas)
+            ->post('/anggota', ['nama' => 'Tanpa Data'])
+            ->assertSessionHasErrors(['email', 'telepon', 'alamat']);
+
+        $this->assertDatabaseMissing('anggota', ['nama' => 'Tanpa Data']);
+    }
+
+    public function test_telepon_anggota_harus_angka(): void
+    {
+        $this->actingAs($this->petugas)->post('/anggota', [
+            'nama' => 'Rina',
+            'email' => 'rina2@mail.test',
+            'telepon' => 'bukan-angka',
+            'alamat' => 'Jl. Kenanga 3',
+        ])->assertSessionHasErrors('telepon');
     }
 
     public function test_peminjaman_mengurangi_stok_dan_pengembalian_menambah_stok(): void
