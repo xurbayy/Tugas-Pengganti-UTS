@@ -1,0 +1,31 @@
+/* Gaya tambahan di atas Bootstrap, hanya untuk merapikan tampilan dasar. */
+
+body {
+    background-color: #f5f6f8;
+}
+
+.card {
+    border-radius: 0.75rem;
+}
+
+.navbar-brand {
+    letter-spacing: 0.2px;
+}
+
+.halaman-login {
+    background-color: #eef1f4;
+}
+
+/* Tabel di layar kecil tetap bisa digeser ke samping. */
+.table-responsive {
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Kolom aksi jangan sampai turun baris. */
+.table td.text-end {
+    white-space: nowrap;
+}
+
+.badge {
+    font-weight: 500;
+}
