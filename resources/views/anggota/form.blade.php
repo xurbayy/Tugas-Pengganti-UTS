@@ -39,7 +39,7 @@
                                 <input type="text" id="telepon" name="telepon"
                                        value="{{ old('telepon', $anggota->telepon) }}"
                                        class="form-control @error('telepon') is-invalid @enderror"
-                                       placeholder="10 sampai 15 angka">
+                                       placeholder="10 sampai 15 angka" maxlength="15" required>
                                 @error('telepon')
                                     <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
@@ -50,7 +50,7 @@
                             <label for="alamat" class="form-label">Alamat</label>
                             <textarea id="alamat" name="alamat" rows="3"
                                       class="form-control @error('alamat') is-invalid @enderror"
-                                      maxlength="255">{{ old('alamat', $anggota->alamat) }}</textarea>
+                                      maxlength="255" required>{{ old('alamat', $anggota->alamat) }}</textarea>
                             @error('alamat')
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
