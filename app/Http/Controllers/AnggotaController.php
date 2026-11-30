@@ -65,8 +65,10 @@ class AnggotaController extends Controller
         return $request->validate([
             'nama' => ['required', 'string', 'max:100'],
             'email' => ['required', 'email', 'max:100', 'unique:anggota,email,'.($anggota?->id ?? 'NULL')],
-            'telepon' => ['nullable', 'string', 'regex:/^[0-9]{10,15}$/'],
-            'alamat' => ['nullable', 'string', 'max:255'],
+            'telepon' => ['required', 'string', 'regex:/^[0-9]{10,15}$/'],
+            'alamat' => ['required', 'string', 'max:255'],
+        ], [
+            'telepon.regex' => 'Telepon harus berupa 10 sampai 15 angka.',
         ]);
     }
 }
