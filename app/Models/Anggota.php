@@ -1,0 +1,19 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
+class Anggota extends Model
+{
+    protected $table = 'anggota';
+
+    protected $fillable = ['nama', 'email', 'telepon', 'alamat'];
+
+    /** Satu anggota punya banyak riwayat peminjaman. */
+    public function peminjaman(): HasMany
+    {
+        return $this->hasMany(Peminjaman::class);
+    }
+}
